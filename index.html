@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Catálogo - Buscar precio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Catálogo / Buscar producto</h1>
+    <div class="search-row">
+        <input id="q" type="text" placeholder="Busca por nombre o código..." />
+        <button id="btnSearch" disabled>Buscar</button>
+        <button id="btnAdd" title="Agregar producto">+</button>
+        <button id="btnManage" title="Gestionar productos">x</button>
+      </div>
+
+    <p class="hint">Escribe al menos 1 carácter para activar Buscar.</p>
+
+    <!-- Modal: resultado -->
+    <div id="modalResult" class="modal hidden" role="dialog" aria-hidden="true">
+      <div class="modal-card">
+        <button class="close" id="closeResult">×</button>
+        <div id="resultContent">
+          <!-- llenado dinámico -->
+        </div>
+        <div class="modal-actions">
+          <button id="searchAnother">Buscar otro</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: add -->
+    <div id="modalAdd" class="modal hidden">
+      <div class="modal-card">
+        <button class="close" id="closeAdd">×</button>
+        <h2>Agregar producto</h2>
+        <form id="formAdd">
+          <label>Nombre<br/><input name="nombre" required /></label>
+          <label>Código (opcional)<br/><input name="codigo" /></label>
+          <label>Precio<br/><input name="precio" type="number" step="0.01" required /></label>
+          <label>Imagen (URL o images/archivo.jpg)<br/><input name="imagen" /></label>
+          <div class="modal-actions">
+            <button type="submit">Guardar</button>
+            <button type="button" id="cancelAdd">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal: manage (lista para dar de baja) -->
+    <div id="modalManage" class="modal hidden">
+      <div class="modal-card">
+        <button class="close" id="closeManage">×</button>
+        <h2>Gestionar productos</h2>
+        <div class="manage-search-row">
+          <input id="manageSearch" type="text" placeholder="Buscar por nombre o código..." />
+        </div>
+        <div id="manageList">Cargando...</div>
+        <div class="modal-actions">
+          <button id="closeManageBtn">Cerrar</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
